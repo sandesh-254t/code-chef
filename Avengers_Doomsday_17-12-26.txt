@@ -1,0 +1,2220 @@
+// ===================1.Implement array operations================
+#include <stdio.h>
+#include <stdlib.h>
+
+// Function to insert an element x at 1-based position p
+void insert(int arr[], int *size, int max_cap, int p, int x) {
+    if (*size >= max_cap) {
+        printf("OVERFLOW\n");
+        return;
+    }
+    if (p < 1 || p > *size + 1) {
+        printf("INVALID POSITION\n");
+        return;
+    }
+
+    // Shift elements to the right to make space
+    for (int i = *size; i >= p; i--) {
+        arr[i] = arr[i - 1];
+    }
+
+    arr[p - 1] = x;
+    (*size)++;
+    printf("INSERTED %d AT %d\n", x, p);
+}
+
+// Function to delete an element at 1-based position p
+void delete_element(int arr[], int *size, int p) {
+    if (*size == 0) {
+        printf("UNDERFLOW\n");
+        return;
+    }
+    if (p < 1 || p > *size) {
+        printf("INVALID POSITION\n");
+        return;
+    }
+
+    int removed_val = arr[p - 1];
+
+    // Shift elements to the left to fill the gap
+    for (int i = p - 1; i < *size - 1; i++) {
+        arr[i] = arr[i + 1];
+    }
+
+    (*size)--;
+    printf("DELETED %d FROM %d\n", removed_val, p);
+}
+
+// Function to traverse and print array elements
+void traverse(const int arr[], int size) {
+    if (size == 0) {
+        printf("EMPTY\n");
+        return;
+    }
+
+    for (int i = 0; i < size; i++) {
+        printf("%d%c", arr[i], (i == size - 1) ? '\n' : ' ');
+    }
+}
+
+int main() {
+    int max_cap, n;
+    if (scanf("%d %d", &max_cap, &n) != 2) {
+        return 0;
+    }
+
+    int *arr = (int *)malloc(max_cap * sizeof(int));
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    int current_size = n;
+    int q;
+    if (scanf("%d", &q) != 1) {
+        free(arr);
+        return 0;
+    }
+
+    while (q--) {
+        int type;
+        scanf("%d", &type);
+
+        if (type == 1) {
+            int p, x;
+            scanf("%d %d", &p, &x);
+            insert(arr, &current_size, max_cap, p, x);
+        } else if (type == 2) {
+            int p;
+            scanf("%d", &p);
+            delete_element(arr, &current_size, p);
+        } else if (type == 3) {
+            traverse(arr, current_size);
+        }
+    }
+
+    free(arr);
+    return 0;
+}
+
+// ===================2.Implement linear search================
+#include <stdio.h>
+
+void linearSearch(int arr[], int n, int key) {
+    int comparisons = 0;
+    int found_position = -1;
+
+    for (int i = 0; i < n; i++) {
+        comparisons++;
+        if (arr[i] == key) {
+            found_position = i + 1;
+            break;
+        }
+    }
+
+    if (found_position != -1) {
+        printf("FOUND %d %d\n", found_position, comparisons);
+    } else {
+        printf("NOT FOUND %d\n", comparisons);
+    }
+}
+
+int main() {
+    int N;
+    scanf("%d", &N);
+
+    int arr[100000];
+    for (int i = 0; i < N; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    int Q;
+    scanf("%d", &Q);
+
+    while (Q--) {
+        int key;
+        scanf("%d", &key);
+        linearSearch(arr, N, key);
+    }
+
+    return 0;
+}
+
+// ===================3.Implement binary search================
+#include <stdio.h>
+
+void binarySearch(int arr[], int n, int key) {
+    int lo = 0;
+    int hi = n - 1;
+    int iterations = 0;
+    int found_position = -1;
+
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        iterations++;
+
+        if (arr[mid] == key) {
+            found_position = mid + 1;
+            break;
+        } else if (arr[mid] < key) {
+            lo = mid + 1;
+        } else {
+            hi = mid - 1;
+        }
+    }
+
+    if (found_position != -1) {
+        printf("FOUND %d %d\n", found_position, iterations);
+    } else {
+        printf("NOT FOUND %d\n", iterations);
+    }
+}
+
+int main() {
+    int N;
+    scanf("%d", &N);
+
+    int arr[100000];
+    for (int i = 0; i < N; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    int Q;
+    scanf("%d", &Q);
+
+    while (Q--) {
+        int key;
+        scanf("%d", &key);
+        binarySearch(arr, N, key);
+    }
+
+    return 0;
+}
+
+// ===================4.Implement Bubble Sort================
+#include <stdio.h>
+
+void bubbleSort(long long arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int swapped = 0;
+
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                long long temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+                swapped = 1;
+            }
+        }
+
+        // Stop if the array is already sorted
+        if (!swapped) {
+            break;
+        }
+    }
+}
+
+void printArray(long long arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        if (i > 0) {
+            printf(" ");
+        }
+        printf("%lld", arr[i]);
+    }
+    printf("\n");
+}
+
+int main() {
+    int N;
+    scanf("%d", &N);
+
+    long long arr[N];
+    for (int i = 0; i < N; i++) {
+        scanf("%lld", &arr[i]);
+    }
+
+    bubbleSort(arr, N);
+    printArray(arr, N);
+
+    return 0;
+}
+
+// ===================5.Implement Insertion Sort================
+#include <stdio.h>
+
+void insertionSort(long long arr[], int n) {
+    // Single element array is already sorted
+    if (n == 1) {
+        return;
+    }
+
+    for (int i = 1; i < n; i++) {
+        long long key = arr[i];
+        int j = i - 1;
+
+        // Shift elements greater than key to the right
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+
+        arr[j + 1] = key;
+    }
+}
+
+void printArray(long long arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        if (i > 0) {
+            printf(" ");
+        }
+        printf("%lld", arr[i]);
+    }
+    printf("\n");
+}
+
+int main() {
+    int n;
+    scanf("%d", &n);
+
+    long long arr[n];
+    for (int i = 0; i < n; i++) {
+        scanf("%lld", &arr[i]);
+    }
+
+    insertionSort(arr, n);
+    printArray(arr, n);
+
+    return 0;
+}
+
+// ===================7.Implement Selection Sort================
+#include <stdio.h>
+
+void selectionSort(int arr[], int n) {
+    // An array of size 1 is already sorted
+    if (n == 1) {
+        return;
+    }
+
+    for (int i = 0; i < n - 1; i++) {
+        int minIndex = i;
+
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] < arr[minIndex]) {
+                minIndex = j;
+            }
+        }
+
+        // Swap the smallest remaining element into position i
+        int temp = arr[i];
+        arr[i] = arr[minIndex];
+        arr[minIndex] = temp;
+    }
+}
+
+void printArray(int arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        if (i > 0) {
+            printf(" ");
+        }
+        printf("%d", arr[i]);
+    }
+    printf("\n");
+}
+
+int main() {
+    int n;
+    scanf("%d", &n);
+
+    int arr[n];
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    selectionSort(arr, n);
+    printArray(arr, n);
+
+    return 0;
+}
+
+// ===================7.Implement Merge Sort================
+#include <stdio.h>
+#include <stdlib.h>
+
+// Function to merge two sorted subarrays
+void merge(int arr[], int left, int mid, int right) {
+    int n1 = mid - left + 1;
+    int n2 = right - mid;
+
+    // Create temporary arrays
+    int *L = (int *)malloc(n1 * sizeof(int));
+    int *R = (int *)malloc(n2 * sizeof(int));
+
+    // Copy data to temporary arrays L[] and R[]
+    for (int i = 0; i < n1; i++) {
+        L[i] = arr[left + i];
+    }
+    for (int j = 0; j < n2; j++) {
+        R[j] = arr[mid + 1 + j];
+    }
+
+    // Merge the temporary arrays back into arr[left..right]
+    int i = 0, j = 0, k = left;
+    while (i < n1 && j < n2) {
+        if (L[i] <= R[j]) {
+            arr[k] = L[i];
+            i++;
+        } else {
+            arr[k] = R[j];
+            j++;
+        }
+        k++;
+    }
+
+    // Copy remaining elements of L[], if any
+    while (i < n1) {
+        arr[k] = L[i];
+        i++;
+        k++;
+    }
+
+    // Copy remaining elements of R[], if any
+    while (j < n2) {
+        arr[k] = R[j];
+        j++;
+        k++;
+    }
+
+    // Free memory allocated for temporary arrays
+    free(L);
+    free(R);
+}
+
+// Function that implements Merge Sort
+void mergeSort(int arr[], int left, int right) {
+    if (left < right) {
+        int mid = left + (right - left) / 2;
+
+        // Sort first and second halves
+        mergeSort(arr, left, mid);
+        mergeSort(arr, mid + 1, right);
+
+        // Merge the sorted halves
+        merge(arr, left, mid, right);
+    }
+}
+
+// Function to print the array
+void printArray(const int arr[], int size) {
+    for (int i = 0; i < size; i++) {
+        printf("%d%c", arr[i], (i == size - 1) ? '\n' : ' ');
+    }
+}
+
+int main() {
+    int n;
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        return 0;
+    }
+
+    int *arr = (int *)malloc(n * sizeof(int));
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    mergeSort(arr, 0, n - 1);
+    printArray(arr, n);
+
+    free(arr);
+    return 0;
+}
+
+// ===================8.Implement Quick Sort================
+#include <stdio.h>
+#include <stdlib.h>
+
+// Function to swap two integers
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+// Partition function using Lomuto partition scheme
+int partition(int arr[], int low, int high) {
+    int pivot = arr[high]; // Choose last element as pivot
+    int i = low - 1;
+
+    for (int j = low; j < high; j++) {
+        if (arr[j] < pivot) {
+            i++;
+            swap(&arr[i], &arr[j]);
+        }
+    }
+
+    swap(&arr[i + 1], &arr[high]);
+    return i + 1;
+}
+
+// Function to perform QuickSort recursively
+void quickSort(int arr[], int low, int high) {
+    if (low < high) {
+        int pivotIndex = partition(arr, low, high);
+
+        // Recursively sort elements before and after partition
+        quickSort(arr, low, pivotIndex - 1);
+        quickSort(arr, pivotIndex + 1, high);
+    }
+}
+
+// Function to print the array elements
+void printArray(const int arr[], int size) {
+    for (int i = 0; i < size; i++) {
+        printf("%d%c", arr[i], (i == size - 1) ? '\n' : ' ');
+    }
+}
+
+int main() {
+    int n;
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        return 0;
+    }
+
+    int *arr = (int *)malloc(n * sizeof(int));
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    quickSort(arr, 0, n - 1);
+    printArray(arr, n);
+
+    free(arr);
+    return 0;
+}
+
+
+// ===================9.Implement Stack Operations================
+#include <stdio.h>
+
+#define MAX 100
+
+int stack[MAX];
+int top = -1;
+
+// Function to push an element onto the stack
+void push(int value) {
+    // Check for stack overflow
+    // If overflow occurs, print: "Stack Overflow"
+    if (top == MAX - 1) {
+        printf("Stack Overflow\n");
+        return;
+    }
+
+    top++;
+    stack[top] = value;
+}
+
+// Function to pop an element from the stack
+int pop() {
+    // Check for stack underflow
+    // If underflow occurs, print: "Stack Underflow"
+    if (top == -1) {
+        printf("Stack Underflow\n");
+        return -1;
+    }
+
+    int value = stack[top];
+    top--;
+    return value;
+}
+
+// Function to peek the top element
+int peek() {
+    // Check if stack is empty
+    // If empty, print: "Stack is Empty"
+    if (top == -1) {
+        printf("Stack is Empty\n");
+        return -1;
+    }
+
+    return stack[top];
+}
+
+int main() {
+    int n, i, x;
+
+    // Input number of elements
+    scanf("%d", &n);
+
+    // Read elements and push into stack
+    for (i = 0; i < n; i++) {
+        scanf("%d", &x);
+        push(x);
+    }
+
+    // Pop elements to print reversed list
+    for (i = 0; i < n; i++) {
+        printf("%d ", pop());
+    }
+
+    return 0;
+}
+
+// ===================10.Infix to Postfix================
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+
+#define MAX_SIZE 100
+
+struct Stack {
+    int top;
+    unsigned capacity;
+    char *array;
+};
+
+struct Stack *createStack(unsigned capacity) {
+    struct Stack *stack = (struct Stack *)malloc(sizeof(struct Stack));
+    stack->top = -1;
+    stack->capacity = capacity;
+    stack->array = (char *)malloc(stack->capacity * sizeof(char));
+    return stack;
+}
+
+int isEmpty(struct Stack *stack) {
+    return stack->top == -1;
+}
+
+char peek(struct Stack *stack) {
+    return stack->array[stack->top];
+}
+
+void push(struct Stack *stack, char item) {
+    stack->array[++stack->top] = item;
+}
+
+char pop(struct Stack *stack) {
+    if (!isEmpty(stack)) {
+        return stack->array[stack->top--];
+    }
+    return '$';
+}
+
+int isOperator(char ch) {
+    return (ch == '+' || ch == '-' || ch == '*' || ch == '/' || ch == '%' || ch == '^');
+}
+
+int getPrecedence(char op) {
+    if (op == '^') {
+        return 3;
+    } else if (op == '*' || op == '/' || op == '%') {
+        return 2;
+    } else if (op == '+' || op == '-') {
+        return 1;
+    } else {
+        return -1;
+    }
+}
+
+void infixToPostfix(char *infix) {
+    struct Stack *stack = createStack(strlen(infix));
+    int i, j;
+
+    for (i = 0, j = -1; infix[i]; ++i) {
+        if (isalnum(infix[i])) {
+            infix[++j] = infix[i];
+        } else if (infix[i] == '(') {
+            push(stack, infix[i]);
+        } else if (infix[i] == ')') {
+            while (!isEmpty(stack) && peek(stack) != '(') {
+                infix[++j] = pop(stack);
+            }
+            if (!isEmpty(stack) && peek(stack) == '(') {
+                pop(stack);
+            }
+        } else if (isOperator(infix[i])) {
+            while (!isEmpty(stack) && getPrecedence(infix[i]) <= getPrecedence(peek(stack))) {
+                infix[++j] = pop(stack);
+            }
+            push(stack, infix[i]);
+        }
+    }
+
+    while (!isEmpty(stack)) {
+        infix[++j] = pop(stack);
+    }
+
+    infix[++j] = '\0';
+    printf("%s\n", infix);
+}
+
+int main() {
+    int n;
+    scanf("%d", &n);
+
+    char infix[n];
+    scanf("%s", infix);
+
+    infixToPostfix(infix);
+
+    return 0;
+}
+
+// ===================11.Evaluate Postfix Expression Using Stack================
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main() {
+    char expression[1000];
+    int stack[100];
+    int top = -1;
+
+    fgets(expression, sizeof(expression), stdin);
+
+    char *token = strtok(expression, " \n");
+    while (token != NULL) {
+        if (strcmp(token, "+") == 0 ||
+            strcmp(token, "-") == 0 ||
+            strcmp(token, "*") == 0 ||
+            strcmp(token, "/") == 0) {
+            int b = stack[top--];
+            int a = stack[top--];
+
+            if (strcmp(token, "+") == 0) {
+                stack[++top] = a + b;
+            } else if (strcmp(token, "-") == 0) {
+                stack[++top] = a - b;
+            } else if (strcmp(token, "*") == 0) {
+                stack[++top] = a * b;
+            } else if (strcmp(token, "/") == 0) {
+                stack[++top] = a / b;
+            }
+        } else {
+            stack[++top] = atoi(token);
+        }
+
+        token = strtok(NULL, " \n");
+    }
+
+    printf("%d\n", stack[top]);
+
+    return 0;
+}
+
+
+
+// ===================12.Implement Simple Queue================
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX 5
+
+int queue[MAX];
+int front = -1;
+int rear = -1;
+
+void insert() {
+    if (rear == MAX - 1) {
+        printf("Queue is full\n");
+        return;
+    }
+
+    int value;
+    scanf("%d", &value);
+
+    if (front == -1) {
+        front = 0;
+    }
+
+    rear++;
+    queue[rear] = value;
+    printf("%d inserted into queue\n", value);
+}
+
+void delete() {
+    if (front == -1 || front > rear) {
+        printf("Queue is empty\n");
+        return;
+    }
+
+    printf("%d deleted from queue\n", queue[front]);
+    front++;
+
+    if (front > rear) {
+        front = -1;
+        rear = -1;
+    }
+}
+
+void display() {
+    if (front == -1 || front > rear) {
+        printf("Queue is empty\n");
+        return;
+    }
+
+    printf("Queue elements: ");
+    for (int i = front; i <= rear; i++) {
+        printf("%d ", queue[i]);
+    }
+    printf("\n");
+}
+
+int main() {
+    int choice;
+
+    while (1) {
+        printf("\n1.Insert\n");
+        printf("2.Delete\n");
+        printf("3.Display\n");
+        printf("4.Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                insert();
+                break;
+            case 2:
+                delete();
+                break;
+            case 3:
+                display();
+                break;
+            case 4:
+                exit(0);
+            default:
+                printf("Invalid Choice\n");
+        }
+    }
+
+    return 0;
+}
+
+// ===================13.Implement Circular Queue Operations================
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 100
+
+int queue[MAX];
+int front = -1, rear = -1;
+int max_size;
+
+int isFull() {
+    return ((rear + 1) % max_size == front);
+}
+
+int isEmpty() {
+    return (front == -1);
+}
+
+void enqueue(int x) {
+    if (isFull()) {
+        // Do nothing, ignore overflow
+        return;
+    }
+
+    if (isEmpty()) {
+        front = rear = 0;
+    } else {
+        rear = (rear + 1) % max_size;
+    }
+
+    queue[rear] = x;
+}
+
+void dequeue() {
+    if (isEmpty()) {
+        printf("Queue is empty\n");
+        return;
+    }
+
+    printf("%d\n", queue[front]);
+
+    if (front == rear) {
+        front = rear = -1; // Only one element
+    } else {
+        front = (front + 1) % max_size;
+    }
+}
+
+void display() {
+    if (isEmpty()) {
+        printf("Queue is empty\n");
+        return;
+    }
+
+    int i = front;
+    while (1) {
+        printf("%d", queue[i]);
+        if (i == rear) {
+            break;
+        }
+        printf(" ");
+        i = (i + 1) % max_size;
+    }
+    printf("\n");
+}
+
+int main() {
+    int Q;
+    scanf("%d %d", &Q, &max_size);
+
+    char command[10];
+    int value;
+
+    for (int i = 0; i < Q; i++) {
+        scanf("%s", command);
+
+        if (strcmp(command, "ENQUEUE") == 0) {
+            scanf("%d", &value);
+            enqueue(value);
+        } else if (strcmp(command, "DEQUEUE") == 0) {
+            dequeue();
+        } else if (strcmp(command, "DISPLAY") == 0) {
+            display();
+        }
+    }
+
+    return 0;
+}
+
+// ===================14.Implementation of Singly Linked List================
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+void createList(int arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+        newNode->data = arr[i];
+        newNode->next = NULL;
+
+        if (head == NULL) {
+            head = newNode;
+        } else {
+            struct Node *temp = head;
+            while (temp->next != NULL) {
+                temp = temp->next;
+            }
+            temp->next = newNode;
+        }
+    }
+}
+
+void insertAtPosition(int value, int position) {
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->next = NULL;
+
+    if (position == 1) {
+        newNode->next = head;
+        head = newNode;
+        return;
+    }
+
+    struct Node *temp = head;
+    for (int i = 1; temp != NULL && i < position - 1; i++) {
+        temp = temp->next;
+    }
+
+    if (temp == NULL) {
+        return; // Position out of range
+    }
+
+    newNode->next = temp->next;
+    temp->next = newNode;
+}
+
+void deleteAtPosition(int position) {
+    if (head == NULL) {
+        return;
+    }
+
+    struct Node *temp = head;
+    if (position == 1) {
+        head = head->next;
+        free(temp);
+        return;
+    }
+
+    for (int i = 1; temp != NULL && i < position - 1; i++) {
+        temp = temp->next;
+    }
+
+    if (temp == NULL || temp->next == NULL) {
+        return;
+    }
+
+    struct Node *nodeToDelete = temp->next;
+    temp->next = nodeToDelete->next;
+    free(nodeToDelete);
+}
+
+void traverse() {
+    struct Node *temp = head;
+    while (temp != NULL) {
+        printf("%d", temp->data);
+        if (temp->next != NULL) {
+            printf(" ");
+        }
+        temp = temp->next;
+    }
+    printf("\n");
+}
+
+int main() {
+    int N;
+    scanf("%d", &N);
+
+    int arr[100];
+    for (int i = 0; i < N; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    createList(arr, N);
+    traverse();
+
+    int x, pos1;
+    scanf("%d", &x);
+    scanf("%d", &pos1);
+    insertAtPosition(x, pos1);
+    traverse();
+
+    int pos2;
+    scanf("%d", &pos2);
+    deleteAtPosition(pos2);
+    traverse();
+
+    return 0;
+}
+
+// ===================15.Implementation of Doubly Linked List================
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *prev;
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+void createList(int arr[], int n) {
+    struct Node *temp, *newNode;
+
+    for (int i = 0; i < n; i++) {
+        newNode = (struct Node *)malloc(sizeof(struct Node));
+        newNode->data = arr[i];
+        newNode->prev = newNode->next = NULL;
+
+        if (head == NULL) {
+            head = newNode;
+        } else {
+            temp = head;
+            while (temp->next != NULL) {
+                temp = temp->next;
+            }
+            temp->next = newNode;
+            newNode->prev = temp;
+        }
+    }
+}
+
+void insertAtPosition(int x, int pos) {
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode->data = x;
+    newNode->prev = newNode->next = NULL;
+
+    if (pos == 1) {
+        newNode->next = head;
+        if (head != NULL) {
+            head->prev = newNode;
+        }
+        head = newNode;
+        return;
+    }
+
+    struct Node *temp = head;
+    for (int i = 1; temp != NULL && i < pos - 1; i++) {
+        temp = temp->next;
+    }
+
+    if (temp == NULL) {
+        return; // position out of bounds
+    }
+
+    newNode->next = temp->next;
+    if (temp->next != NULL) {
+        temp->next->prev = newNode;
+    }
+    newNode->prev = temp;
+    temp->next = newNode;
+}
+
+void deleteAtPosition(int pos) {
+    if (head == NULL) {
+        return;
+    }
+
+    struct Node *temp = head;
+    if (pos == 1) {
+        head = head->next;
+        if (head != NULL) {
+            head->prev = NULL;
+        }
+        free(temp);
+        return;
+    }
+
+    for (int i = 1; temp != NULL && i < pos; i++) {
+        temp = temp->next;
+    }
+
+    if (temp == NULL) {
+        return;
+    }
+
+    if (temp->prev != NULL) {
+        temp->prev->next = temp->next;
+    }
+    if (temp->next != NULL) {
+        temp->next->prev = temp->prev;
+    }
+
+    free(temp);
+}
+
+void traverse() {
+    struct Node *temp = head;
+    while (temp != NULL) {
+        printf("%d", temp->data);
+        if (temp->next != NULL) {
+            printf(" ");
+        }
+        temp = temp->next;
+    }
+    printf("\n");
+}
+
+int main() {
+    int N;
+    scanf("%d", &N);
+
+    int arr[100];
+    for (int i = 0; i < N; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    createList(arr, N);
+    traverse();
+
+    int x, pos1;
+    scanf("%d", &x);
+    scanf("%d", &pos1);
+    insertAtPosition(x, pos1);
+    traverse();
+
+    int pos2;
+    scanf("%d", &pos2);
+    deleteAtPosition(pos2);
+    traverse();
+
+    return 0;
+}
+
+// ===================16.Implementation of Circular Linked List================
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+void createList(int arr[], int n) {
+    struct Node *temp, *newNode;
+
+    for (int i = 0; i < n; i++) {
+        newNode = (struct Node *)malloc(sizeof(struct Node));
+        newNode->data = arr[i];
+
+        if (head == NULL) {
+            head = newNode;
+            head->next = head;
+        } else {
+            temp = head;
+            while (temp->next != head) {
+                temp = temp->next;
+            }
+            temp->next = newNode;
+            newNode->next = head;
+        }
+    }
+}
+
+void insertAtPosition(int x, int pos) {
+    if (pos < 1) {
+        return;
+    }
+
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode->data = x;
+
+    if (pos == 1) {
+        if (head == NULL) {
+            head = newNode;
+            newNode->next = head;
+        } else {
+            struct Node *temp = head;
+            while (temp->next != head) {
+                temp = temp->next;
+            }
+            temp->next = newNode;
+            newNode->next = head;
+            head = newNode;
+        }
+        return;
+    }
+
+    struct Node *temp = head;
+    for (int i = 1; temp->next != head && i < pos - 1; i++) {
+        temp = temp->next;
+    }
+
+    if (temp == NULL) {
+        return;
+    }
+
+    newNode->next = temp->next;
+    temp->next = newNode;
+}
+
+void deleteAtPosition(int pos) {
+    if (head == NULL || pos < 1) {
+        return;
+    }
+
+    struct Node *temp = head;
+    if (pos == 1) {
+        if (head->next == head) {
+            free(head);
+            head = NULL;
+            return;
+        }
+
+        struct Node *last = head;
+        while (last->next != head) {
+            last = last->next;
+        }
+        head = head->next;
+        last->next = head;
+        free(temp);
+        return;
+    }
+
+    for (int i = 1; i < pos - 1 && temp->next != head; i++) {
+        temp = temp->next;
+    }
+
+    struct Node *del = temp->next;
+    if (del == head) {
+        return; // position out of range
+    }
+
+    temp->next = del->next;
+    free(del);
+}
+
+void traverse() {
+    if (head == NULL) {
+        printf("\n");
+        return;
+    }
+
+    struct Node *temp = head;
+    do {
+        printf("%d", temp->data);
+        temp = temp->next;
+        if (temp != head) {
+            printf(" ");
+        }
+    } while (temp != head);
+    printf("\n");
+}
+
+int main() {
+    int N, x, pos1, pos2, arr[100];
+    scanf("%d", &N);
+
+    for (int i = 0; i < N; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    createList(arr, N);
+    traverse();
+
+    scanf("%d", &x);
+    scanf("%d", &pos1);
+    insertAtPosition(x, pos1);
+    traverse();
+
+    scanf("%d", &pos2);
+    deleteAtPosition(pos2);
+    traverse();
+
+    return 0;
+}
+
+// ===================17.Implement binary tree traversals================
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *left;
+    struct Node *right;
+};
+
+struct Node *createTree(int arr[], int n, int index) {
+    if (index >= n || arr[index] == -1) {
+        return NULL;
+    }
+
+    struct Node *node = (struct Node *)malloc(sizeof(struct Node));
+    node->data = arr[index];
+    node->left = createTree(arr, n, 2 * index + 1);
+    node->right = createTree(arr, n, 2 * index + 2);
+
+    return node;
+}
+
+void inorder(struct Node *root) {
+    if (root == NULL) {
+        return;
+    }
+
+    inorder(root->left);
+    printf("%d ", root->data);
+    inorder(root->right);
+}
+
+void preorder(struct Node *root) {
+    if (root == NULL) {
+        return;
+    }
+
+    printf("%d ", root->data);
+    preorder(root->left);
+    preorder(root->right);
+}
+
+void postorder(struct Node *root) {
+    if (root == NULL) {
+        return;
+    }
+
+    postorder(root->left);
+    postorder(root->right);
+    printf("%d ", root->data);
+}
+
+int main() {
+    int n;
+    scanf("%d", &n);
+
+    int arr[n];
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    struct Node *root = createTree(arr, n, 0);
+
+    inorder(root);
+    printf("\n");
+
+    preorder(root);
+    printf("\n");
+
+    postorder(root);
+    printf("\n");
+
+    return 0;
+}
+
+// ===================18.Implement binary search tree operations================
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *left;
+    struct Node *right;
+};
+
+struct Node *createNode(int data) {
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->left = NULL;
+    newNode->right = NULL;
+    return newNode;
+}
+
+struct Node *findNode(struct Node *root, int value) {
+    if (root == NULL) {
+        return NULL;
+    }
+    if (root->data == value) {
+        return root;
+    }
+    if (value < root->data) {
+        return findNode(root->left, value);
+    }
+    return findNode(root->right, value);
+}
+
+void insertChild(struct Node *root, int parent, int child) {
+    struct Node *parentNode = findNode(root, parent);
+    if (child < parent) {
+        parentNode->left = createNode(child);
+    } else {
+        parentNode->right = createNode(child);
+    }
+}
+
+int searchInBST(struct Node *root, int x) {
+    while (root != NULL) {
+        if (root->data == x) {
+            return 1;
+        }
+        if (x < root->data) {
+            root = root->left;
+        } else {
+            root = root->right;
+        }
+    }
+    return 0;
+}
+
+int main() {
+    int N, X;
+    scanf("%d %d", &N, &X);
+
+    int rootValue;
+    scanf("%d", &rootValue);
+
+    struct Node *root = createNode(rootValue);
+
+    for (int i = 0; i < N - 1; i++) {
+        int P, C;
+        scanf("%d %d", &P, &C);
+        insertChild(root, P, C);
+    }
+
+    if (searchInBST(root, X)) {
+        printf("YES\n");
+    } else {
+        printf("NO\n");
+    }
+
+    return 0;
+}
+
+// ===================19.Construct heap and perform heap sort================
+#include <stdio.h>
+
+void heapify(int arr[], int n, int i) {
+    int largest = i;
+    int left = 2 * i + 1;
+    int right = 2 * i + 2;
+
+    if (left < n && arr[left] > arr[largest]) {
+        largest = left;
+    }
+    if (right < n && arr[right] > arr[largest]) {
+        largest = right;
+    }
+
+    if (largest != i) {
+        int temp = arr[i];
+        arr[i] = arr[largest];
+        arr[largest] = temp;
+        heapify(arr, n, largest);
+    }
+}
+
+void heapSort(int arr[], int n) {
+    // Construct Max Heap
+    for (int i = n / 2 - 1; i >= 0; i--) {
+        heapify(arr, n, i);
+    }
+
+    // Heap Sort
+    for (int i = n - 1; i > 0; i--) {
+        int temp = arr[0];
+        arr[0] = arr[i];
+        arr[i] = temp;
+        heapify(arr, i, 0);
+    }
+}
+
+int main(void) {
+    int n;
+    scanf("%d", &n);
+
+    int arr[n];
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    heapSort(arr, n);
+
+    for (int i = 0; i < n; i++) {
+        printf("%d", arr[i]);
+        if (i < n - 1) {
+            printf(" ");
+        }
+    }
+    printf("\n");
+
+    return 0;
+}
+
+// ===================20.Implement BFS and DFS graph traversal================
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+
+    vector<vector<int>> adj(N + 1);
+    for (int i = 0; i < N - 1; i++) {
+        int u, v;
+        cin >> u >> v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+
+    // Sort neighbors so smaller node is visited first
+    for (int i = 1; i <= N; i++) {
+        sort(adj[i].begin(), adj[i].end());
+    }
+
+    // BFS
+    vector<bool> visited(N + 1, false);
+    queue<int> q;
+    q.push(1);
+    visited[1] = true;
+    vector<int> bfs;
+
+    while (!q.empty()) {
+        int node = q.front();
+        q.pop();
+        bfs.push_back(node);
+
+        for (int next : adj[node]) {
+            if (!visited[next]) {
+                visited[next] = true;
+                q.push(next);
+            }
+        }
+    }
+
+    // DFS
+    fill(visited.begin(), visited.end(), false);
+    vector<int> dfs;
+    function<void(int)> dfsTraversal = [&](int node) {
+        visited[node] = true;
+        dfs.push_back(node);
+
+        for (int next : adj[node]) {
+            if (!visited[next]) {
+                dfsTraversal(next);
+            }
+        }
+    };
+
+    dfsTraversal(1);
+
+    // Print BFS
+    for (size_t i = 0; i < bfs.size(); i++) {
+        if (i > 0) {
+            cout << " ";
+        }
+        cout << bfs[i];
+    }
+    cout << "\n";
+
+    // Print DFS
+    for (size_t i = 0; i < dfs.size(); i++) {
+        if (i > 0) {
+            cout << " ";
+        }
+        cout << dfs[i];
+    }
+    cout << "\n";
+
+    return 0;
+}
+
+// ===================21.Implement Dijkstra shortest path algorithm================
+#include <stdio.h>
+#include <stdlib.h>
+#include <limits.h>
+#include <stdbool.h>
+
+#define INF 1000000000000000000LL
+
+// Structure to represent a graph edge
+struct Edge {
+    int to;
+    int weight;
+};
+
+// Structure to represent the graph
+struct Graph {
+    int n;
+    int *adj_size;
+    int *adj_capacity;
+    struct Edge **adj;
+    long long *dist;
+    bool *visited;
+};
+
+// Function to create and initialize a graph
+struct Graph *createGraph(int n) {
+    struct Graph *g = (struct Graph *)malloc(sizeof(struct Graph));
+    g->n = n;
+    g->adj_size = (int *)calloc(n + 1, sizeof(int));
+    g->adj_capacity = (int *)malloc((n + 1) * sizeof(int));
+    g->adj = (struct Edge **)malloc((n + 1) * sizeof(struct Edge *));
+    g->dist = (long long *)malloc((n + 1) * sizeof(long long));
+    g->visited = (bool *)malloc((n + 1) * sizeof(bool));
+
+    for (int i = 0; i <= n; i++) {
+        g->adj_capacity[i] = 2;
+        g->adj[i] = (struct Edge *)malloc(g->adj_capacity[i] * sizeof(struct Edge));
+    }
+
+    return g;
+}
+
+// Function to add an undirected edge between u and v with weight w
+void addEdge(struct Graph *g, int u, int v, int weight) {
+    // Add u -> v
+    if (g->adj_size[u] >= g->adj_capacity[u]) {
+        g->adj_capacity[u] *= 2;
+        g->adj[u] = (struct Edge *)realloc(g->adj[u], g->adj_capacity[u] * sizeof(struct Edge));
+    }
+    g->adj[u][g->adj_size[u]].to = v;
+    g->adj[u][g->adj_size[u]].weight = weight;
+    g->adj_size[u]++;
+
+    // Add v -> u
+    if (g->adj_size[v] >= g->adj_capacity[v]) {
+        g->adj_capacity[v] *= 2;
+        g->adj[v] = (struct Edge *)realloc(g->adj[v], g->adj_capacity[v] * sizeof(struct Edge));
+    }
+    g->adj[v][g->adj_size[v]].to = u;
+    g->adj[v][g->adj_size[v]].weight = weight;
+    g->adj_size[v]++;
+}
+
+// Function to perform Dijkstra's algorithm from a source vertex
+void dijkstra(struct Graph *g, int source) {
+    for (int i = 1; i <= g->n; i++) {
+        g->dist[i] = INF;
+        g->visited[i] = false;
+    }
+    g->dist[source] = 0;
+
+    for (int i = 1; i <= g->n; i++) {
+        int v = -1;
+        long long cur = INF;
+
+        for (int j = 1; j <= g->n; j++) {
+            if (!g->visited[j] && g->dist[j] < cur) {
+                v = j;
+                cur = g->dist[j];
+            }
+        }
+
+        if (v == -1) {
+            break;
+        }
+        g->visited[v] = true;
+
+        for (int k = 0; k < g->adj_size[v]; k++) {
+            int u = g->adj[v][k].to;
+            int weight = g->adj[v][k].weight;
+
+            if (g->dist[v] + weight < g->dist[u]) {
+                g->dist[u] = g->dist[v] + weight;
+            }
+        }
+    }
+}
+
+// Function to print shortest distances from source
+void printDistances(const struct Graph *g) {
+    for (int i = 1; i <= g->n; i++) {
+        if (g->dist[i] == INF) {
+            printf("-1 ");
+        } else {
+            printf("%lld ", g->dist[i]);
+        }
+    }
+    printf("\n");
+}
+
+// Function to free allocated memory for graph
+void freeGraph(struct Graph *g) {
+    for (int i = 0; i <= g->n; i++) {
+        free(g->adj[i]);
+    }
+    free(g->adj);
+    free(g->adj_size);
+    free(g->adj_capacity);
+    free(g->dist);
+    free(g->visited);
+    free(g);
+}
+
+int main() {
+    int n, m;
+    if (scanf("%d %d", &n, &m) != 2) {
+        return 0;
+    }
+
+    struct Graph *g = createGraph(n);
+
+    for (int i = 0; i < m; i++) {
+        int a, b, w;
+        scanf("%d %d %d", &a, &b, &w);
+        addEdge(g, a, b, w);
+    }
+
+    dijkstra(g, 1);
+    printDistances(g);
+    freeGraph(g);
+
+    return 0;
+}
+
+// ===================22.Implement Prim algorithm================
+#include <stdio.h>
+#include <limits.h>
+
+#define MAX 1001
+
+long long graph[MAX][MAX];
+int visited[MAX];
+
+long long prim(int n) {
+    long long key[MAX];
+
+    for (int i = 1; i <= n; i++) {
+        key[i] = LLONG_MAX;
+        visited[i] = 0;
+    }
+
+    key[1] = 0;
+    long long totalWeight = 0;
+
+    for (int count = 0; count < n; count++) {
+        int u = -1;
+
+        // Find the unvisited vertex with minimum key
+        for (int i = 1; i <= n; i++) {
+            if (!visited[i] && (u == -1 || key[i] < key[u])) {
+                u = i;
+            }
+        }
+
+        visited[u] = 1;
+        totalWeight += key[u];
+
+        // Update keys of adjacent vertices
+        for (int v = 1; v <= n; v++) {
+            if (!visited[v] && graph[u][v] != 0 && graph[u][v] < key[v]) {
+                key[v] = graph[u][v];
+            }
+        }
+    }
+
+    return totalWeight;
+}
+
+int main(void) {
+    int n, m;
+    scanf("%d %d", &n, &m);
+
+    for (int i = 0; i < m; i++) {
+        int u, v;
+        long long w;
+        scanf("%d %d %lld", &u, &v, &w);
+        graph[u][v] = w;
+        graph[v][u] = w;
+    }
+
+    printf("%lld\n", prim(n));
+
+    return 0;
+}
+
+// ===================23.Implement Kruskal algorithm================
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Edge {
+    int u, v;
+    long long w;
+};
+
+int parent[1001];
+int rank_arr[1001];
+
+int compareEdges(const void *a, const void *b) {
+    const struct Edge *e1 = (const struct Edge *)a;
+    const struct Edge *e2 = (const struct Edge *)b;
+
+    if (e1->w < e2->w) {
+        return -1;
+    }
+    if (e1->w > e2->w) {
+        return 1;
+    }
+    return 0;
+}
+
+int find(int x) {
+    if (parent[x] != x) {
+        parent[x] = find(parent[x]);
+    }
+    return parent[x];
+}
+
+void unite(int a, int b) {
+    a = find(a);
+    b = find(b);
+
+    if (a == b) {
+        return;
+    }
+
+    if (rank_arr[a] < rank_arr[b]) {
+        parent[a] = b;
+    } else if (rank_arr[a] > rank_arr[b]) {
+        parent[b] = a;
+    } else {
+        parent[b] = a;
+        rank_arr[a]++;
+    }
+}
+
+long long kruskal(struct Edge edges[], int n, int m) {
+    qsort(edges, m, sizeof(struct Edge), compareEdges);
+
+    for (int i = 1; i <= n; i++) {
+        parent[i] = i;
+        rank_arr[i] = 0;
+    }
+
+    long long totalWeight = 0;
+    int edgesUsed = 0;
+
+    for (int i = 0; i < m && edgesUsed < n - 1; i++) {
+        if (find(edges[i].u) != find(edges[i].v)) {
+            unite(edges[i].u, edges[i].v);
+            totalWeight += edges[i].w;
+            edgesUsed++;
+        }
+    }
+
+    return totalWeight;
+}
+
+int main(void) {
+    int n, m;
+    scanf("%d %d", &n, &m);
+
+    struct Edge edges[m];
+    for (int i = 0; i < m; i++) {
+        scanf("%d %d %lld", &edges[i].u, &edges[i].v, &edges[i].w);
+    }
+
+    printf("%lld\n", kruskal(edges, n, m));
+
+    return 0;
+}
+
+// ===================24.Hash Table Insert Delete and Search================
+#include <stdio.h>
+#include <stdlib.h>
+
+#define EMPTY 0
+#define OCCUPIED 1
+#define DELETED 2
+
+// Structure to represent a hash table slot
+struct Slot {
+    int value;
+    int state; // EMPTY, OCCUPIED, or DELETED
+};
+
+// Structure for the hash table
+struct HashTable {
+    int size;
+    struct Slot *slots;
+};
+
+// Function to create and initialize the hash table
+struct HashTable *createHashTable(int size) {
+    struct HashTable *ht = (struct HashTable *)malloc(sizeof(struct HashTable));
+    ht->size = size;
+    ht->slots = (struct Slot *)malloc(size * sizeof(struct Slot));
+
+    for (int i = 0; i < size; i++) {
+        ht->slots[i].state = EMPTY;
+        ht->slots[i].value = 0;
+    }
+
+    return ht;
+}
+
+// Function to insert x into the hash table
+void insert(struct HashTable *ht, int x) {
+    int start = ((x % ht->size) + ht->size) % ht->size;
+    int first_avail = -1;
+
+    for (int i = 0; i < ht->size; i++) {
+        int idx = (start + i) % ht->size;
+
+        if (ht->slots[idx].state == OCCUPIED) {
+            if (ht->slots[idx].value == x) {
+                printf("DUPLICATE %d\n", x);
+                return;
+            }
+        } else {
+            // Track the first free (EMPTY or DELETED) slot encountered
+            if (first_avail == -1) {
+                first_avail = idx;
+            }
+
+            // Stop scanning for duplicate once an EMPTY slot is encountered
+            if (ht->slots[idx].state == EMPTY) {
+                break;
+            }
+        }
+    }
+
+    if (first_avail != -1) {
+        ht->slots[first_avail].value = x;
+        ht->slots[first_avail].state = OCCUPIED;
+        printf("INSERTED %d AT %d\n", x, first_avail);
+    } else {
+        printf("TABLE FULL\n");
+    }
+}
+
+// Function to delete x from the hash table
+void delete_element(struct HashTable *ht, int x) {
+    int start = ((x % ht->size) + ht->size) % ht->size;
+
+    for (int i = 0; i < ht->size; i++) {
+        int idx = (start + i) % ht->size;
+
+        if (ht->slots[idx].state == EMPTY) {
+            break;
+        }
+
+        if (ht->slots[idx].state == OCCUPIED && ht->slots[idx].value == x) {
+            ht->slots[idx].state = DELETED;
+            printf("DELETED %d FROM %d\n", x, idx);
+            return;
+        }
+    }
+
+    printf("NOT FOUND %d\n", x);
+}
+
+// Function to search for x in the hash table
+void search(struct HashTable *ht, int x) {
+    int start = ((x % ht->size) + ht->size) % ht->size;
+    int probes = 0;
+
+    for (int i = 0; i < ht->size; i++) {
+        int idx = (start + i) % ht->size;
+        probes++;
+
+        if (ht->slots[idx].state == EMPTY) {
+            printf("NOT FOUND %d %d\n", x, probes);
+            return;
+        }
+
+        if (ht->slots[idx].state == OCCUPIED && ht->slots[idx].value == x) {
+            printf("FOUND %d AT %d %d\n", x, idx, probes);
+            return;
+        }
+    }
+
+    printf("NOT FOUND %d %d\n", x, probes);
+}
+
+// Function to display the table status
+void display(const struct HashTable *ht) {
+    for (int i = 0; i < ht->size; i++) {
+        if (ht->slots[i].state == EMPTY) {
+            printf("%d: -\n", i);
+        } else if (ht->slots[i].state == DELETED) {
+            printf("%d: D\n", i);
+        } else {
+            printf("%d: %d\n", i, ht->slots[i].value);
+        }
+    }
+}
+
+// Function to free allocated memory
+void freeHashTable(struct HashTable *ht) {
+    free(ht->slots);
+    free(ht);
+}
+
+int main() {
+    int m, q;
+    if (scanf("%d %d", &m, &q) != 2) {
+        return 0;
+    }
+
+    struct HashTable *ht = createHashTable(m);
+
+    while (q--) {
+        int op;
+        scanf("%d", &op);
+
+        if (op == 1) {
+            int x;
+            scanf("%d", &x);
+            insert(ht, x);
+        } else if (op == 2) {
+            int x;
+            scanf("%d", &x);
+            delete_element(ht, x);
+        } else if (op == 3) {
+            int x;
+            scanf("%d", &x);
+            search(ht, x);
+        } else if (op == 4) {
+            display(ht);
+        }
+    }
+
+    freeHashTable(ht);
+
+    return 0;
+}
+
+// ===================25.Hash Table Using Linear Probing================
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+
+// Structure for Hash Table
+struct HashTable {
+    int size;
+    int count;
+    int *table;
+    bool *occupied;
+};
+
+// Function to create and initialize the hash table
+struct HashTable *createHashTable(int m) {
+    struct HashTable *ht = (struct HashTable *)malloc(sizeof(struct HashTable));
+    ht->size = m;
+    ht->count = 0;
+    ht->table = (int *)malloc(m * sizeof(int));
+    ht->occupied = (bool *)malloc(m * sizeof(bool));
+
+    for (int i = 0; i < m; i++) {
+        ht->occupied[i] = false;
+        ht->table[i] = 0;
+    }
+
+    return ht;
+}
+
+// Function to insert a key using linear probing
+void insertKey(struct HashTable *ht, int x) {
+    if (ht->count >= ht->size) {
+        printf("TABLE FULL FOR %d\n", x);
+        return;
+    }
+
+    int home = ((x % ht->size) + ht->size) % ht->size;
+    int collisions = 0;
+
+    for (int i = 0; i < ht->size; i++) {
+        int idx = (home + i) % ht->size;
+
+        if (!ht->occupied[idx]) {
+            ht->table[idx] = x;
+            ht->occupied[idx] = true;
+            ht->count++;
+            printf("INSERTED %d HOME %d INDEX %d COLLISIONS %d\n", x, home, idx, collisions);
+            return;
+        }
+
+        collisions++;
+    }
+
+    printf("TABLE FULL FOR %d\n", x);
+}
+
+// Function to print table state
+void displayTable(const struct HashTable *ht) {
+    for (int i = 0; i < ht->size; i++) {
+        if (ht->occupied[i]) {
+            printf("%d: %d\n", i, ht->table[i]);
+        } else {
+            printf("%d: -\n", i);
+        }
+    }
+}
+
+// Function to free hash table memory
+void freeHashTable(struct HashTable *ht) {
+    free(ht->table);
+    free(ht->occupied);
+    free(ht);
+}
+
+int main() {
+    int m, n;
+    if (scanf("%d %d", &m, &n) != 2) {
+        return 0;
+    }
+
+    struct HashTable *ht = createHashTable(m);
+
+    for (int i = 0; i < n; i++) {
+        int key;
+        scanf("%d", &key);
+        insertKey(ht, key);
+    }
+
+    displayTable(ht);
+    freeHashTable(ht);
+
+    return 0;
+}
+
+// ===================26.Implement Hashing using Separate Chaining================
+#include <stdio.h>
+#include <stdlib.h>
+
+// Node structure for linked list (chaining)
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+// Hash Table structure
+struct HashTable {
+    int size;
+    struct Node **heads;
+    struct Node **tails;
+};
+
+// Function to create and initialize the hash table
+struct HashTable *createHashTable(int m) {
+    struct HashTable *ht = (struct HashTable *)malloc(sizeof(struct HashTable));
+    ht->size = m;
+    ht->heads = (struct Node **)malloc(m * sizeof(struct Node *));
+    ht->tails = (struct Node **)malloc(m * sizeof(struct Node *));
+
+    for (int i = 0; i < m; i++) {
+        ht->heads[i] = NULL;
+        ht->tails[i] = NULL;
+    }
+
+    return ht;
+}
+
+// Function to insert an element maintaining insertion order in the chain
+void insert(struct HashTable *ht, int x) {
+    int index = ((x % ht->size) + ht->size) % ht->size;
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode->data = x;
+    newNode->next = NULL;
+
+    if (ht->heads[index] == NULL) {
+        ht->heads[index] = newNode;
+        ht->tails[index] = newNode;
+    } else {
+        ht->tails[index]->next = newNode;
+        ht->tails[index] = newNode;
+    }
+}
+
+// Function to print the contents of the hash table
+void displayHashTable(const struct HashTable *ht) {
+    for (int i = 0; i < ht->size; i++) {
+        printf("%d:", i);
+        if (ht->heads[i] == NULL) {
+            printf(" -1\n");
+        } else {
+            struct Node *current = ht->heads[i];
+            while (current != NULL) {
+                printf(" %d", current->data);
+                current = current->next;
+            }
+            printf("\n");
+        }
+    }
+}
+
+// Function to free allocated memory
+void freeHashTable(struct HashTable *ht) {
+    for (int i = 0; i < ht->size; i++) {
+        struct Node *current = ht->heads[i];
+        while (current != NULL) {
+            struct Node *temp = current;
+            current = current->next;
+            free(temp);
+        }
+    }
+    free(ht->heads);
+    free(ht->tails);
+    free(ht);
+}
+
+int main() {
+    int n, m;
+    if (scanf("%d %d", &n, &m) != 2) {
+        return 0;
+    }
+
+    struct HashTable *ht = createHashTable(m);
+
+    for (int i = 0; i < n; i++) {
+        int x;
+        scanf("%d", &x);
+        insert(ht, x);
+    }
+
+    displayHashTable(ht);
+    freeHashTable(ht);
+
+    return 0;
+}
